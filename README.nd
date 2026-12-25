@@ -1,0 +1,71 @@
+💰 Smart Expense Tracker
+
+A simple and user-friendly expense tracking web application built using Python Flask, HTML, CSS, and SQLite.
+
+🚀 Features
+
+- Add and manage daily expenses.
+- Track your spending.
+- View expense records.
+- Simple and user-friendly interface.
+- Store expense data using SQLite.
+
+🛠️ Technologies Used
+
+- Python
+- Flask
+- HTML5
+- CSS3
+- SQLite
+- Git & GitHub
+
+📂 Project Structure
+
+smart-expense-tracker/
+│
+├── app.py
+├── templates/
+├── static/
+├── requirements.txt
+├── README.md
+└── .gitignore
+
+⚙️ Installation and Setup
+
+1. Clone the repository:
+
+git clone https://github.com/USERNAME/smart-expense-tracker.git
+
+2. Navigate to the project folder:
+
+cd smart-expense-tracker
+
+3. Create a virtual environment:
+
+python -m venv venv
+
+4. Activate the virtual environment:
+
+Windows:
+
+venv\Scripts\activate
+
+5. Install dependencies:
+
+pip install -r requirements.txt
+
+6. Run the application:
+
+python app.py
+
+7. Open your browser and visit:
+
+http://127.0.0.1:5000
+
+👨‍💻 Author
+
+Created as a Python mini project.
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
