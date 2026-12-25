@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jamakhat | Smart Expense Tracker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">₹</div>
+            <div>
+                <h2>Jamakhat</h2>
+                <span>Expense Tracker</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active">⌂ Dashboard</a>
+            <a href="#add-transaction" class="nav-link">＋ Add Transaction</a>
+            <a href="#transactions" class="nav-link">▤ Transactions</a>
+            <a href="#analytics" class="nav-link">◉ Analytics</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>SMART MONEY MANAGEMENT</p>
+            <span>Track better. Save smarter.</span>
+        </div>
+    </aside>
+
+
+    <!-- Main content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">PERSONAL FINANCE</p>
+                <h1>Dashboard</h1>
+                <p class="welcome-text">Welcome back! Here's your financial overview.</p>
+            </div>
+
+            <div class="date-display" id="currentDate"></div>
+        </header>
+
+
+        <!-- Dashboard -->
+        <section id="dashboard">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Your financial summary</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card balance-card">
+                    <div class="stat-top">
+                        <span>Available Balance</span>
+                        <span class="stat-icon">₹</span>
+                    </div>
+                    <h2 id="totalBalance">₹0.00</h2>
+                    <p>Income minus expenses</p>
+                </div>
+
+                <div class="stat-card income-card">
+                    <div class="stat-top">
+                        <span>Total Income</span>
+                        <span class="stat-icon">↗</span>
+                    </div>
+                    <h2 id="totalIncome">₹0.00</h2>
+                    <p>Money received</p>
+                </div>
+
+                <div class="stat-card expense-card">
+                    <div class="stat-top">
+                        <span>Total Expenses</span>
+                        <span class="stat-icon">↘</span>
+                    </div>
+                    <h2 id="totalExpenses">₹0.00</h2>
+                    <p>Money spent</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Add transaction -->
+        <section class="content-card" id="add-transaction">
+
+            <div class="section-heading">
+                <div>
+                    <h2 id="formHeading">Add New Transaction</h2>
+                    <p>Record your income or expenses</p>
+                </div>
+            </div>
+
+            <form id="transactionForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="transactionType">Transaction Type</label>
+                        <select id="transactionType" required>
+                            <option value="expense">Expense</option>
+                            <option value="income">Income</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input
+                            type="text"
+                            id="title"
+                            placeholder="e.g. Monthly Salary"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="Enter amount"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option value="Food">Food</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Education">Education</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Health">Health</option>
+                            <option value="Salary">Salary</option>
+                            <option value="Freelance">Freelance</option>
+                            <option value="Business">Business</option>
+                            <option value="Fuel">Fuel</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expenseDate">Date</label>
+                        <input type="date" id="expenseDate" required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitButton" class="primary-btn">
+                        Add Transaction
+                    </button>
+
+                    <button type="button" id="cancelEdit"
+                            class="secondary-btn" hidden>
+                        Cancel
+                    </button>
+                </div>
+
+            </form>
+
+            <p id="message" class="message" role="status"></p>
+
+        </section>
+
+
+        <!-- Transactions -->
+        <section class="content-card" id="transactions">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Transaction History</h2>
+                    <p>View and manage your transactions</p>
+                </div>
+            </div>
+
+            <!-- Month filter -->
+            <div class="filter-container">
+                <label for="monthFilter">Filter by month:</label>
+                <input type="month" id="monthFilter">
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionList"></tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage" class="empty-message" hidden>
+                No transactions found for this month.
+            </p>
+
+        </section>
+
+
+        <!-- Analytics -->
+        <section class="content-card analytics-card" id="analytics">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Expense Analytics</h2>
+                    <p>See where your money goes</p>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="expenseChart"></canvas>
+                <p id="chartEmpty" class="empty-message" hidden>
+                    Add some expenses to see your chart.
+                </p>
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            <p>Jamakhat Expense Tracker · Manage your money smarter.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
